@@ -1,8 +1,8 @@
-# Microsoft Store listing — OCHAGWU Elder Language Bridge
+# Microsoft Store listing — OCHAGWU Elder Tongue Bridge
 
 Category: Education / Lifestyle
 Price: Free
-Identity: OCHAGWU.OCHAGWUElderLanguageBridge / Publisher CN=842A765F-A754-4A08-90F0-3826F04445FE
+Identity: OCHAGWU.OCHAGWUElderTongueBridge / Publisher CN=842A765F-A754-4A08-90F0-3826F04445FE
 Privacy: https://github.com/OCHAGWU-001/ochagwu-elder-language-bridge/blob/main/PRIVACY.md
 Support: https://github.com/OCHAGWU-001/ochagwu-elder-language-bridge/issues
 What's new: Initial release.
