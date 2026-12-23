@@ -1,0 +1,39 @@
+{
+ "repo": "ochagwu-elder-language-bridge",
+ "name": "OCHAGWU Elder Language Bridge",
+ "short": "Language Bridge",
+ "pkg": "com.ochagwu.languagebridge",
+ "ident": "OCHAGWU.OCHAGWUElderLanguageBridge",
+ "exe": "OchagwuElderLanguageBridge",
+ "color": "#be185d",
+ "color2": "#f59e0b",
+ "tag": "Elders teach diaspora children mother tongue, proverbs and stories \u2014 parent-present, voice-first.",
+ "cat": "Education / Lifestyle",
+ "feats": [
+  "Weekly elder \u2194 family session planner",
+  "Hausa, Yoruba, Igbo, Pidgin starter phrases",
+  "Proverb + story prompts for elders",
+  "Parent-present safety checklist (always)",
+  "Progress stars for young learners",
+  "Family story library export"
+ ],
+ "fields": [
+  [
+   "session",
+   "Session plan",
+   "e.g. Saturday 4pm with Grandma \u2014 greetings"
+  ],
+  [
+   "phrase",
+   "Phrase learned",
+   "e.g. Hausa: Sannu = Hello"
+  ],
+  [
+   "story",
+   "Elder story",
+   "Title + gist of today\u2019s story/proverb"
+  ]
+ ],
+ "core": "\nconst PHRASES={Hausa:[['Sannu','Hello'],['Na gode','Thank you'],['Ina kwana?','Good morning']],Yoruba:[['Bawo ni','Hello'],['E se','Thank you'],['Kaabo','Welcome']],Igbo:[['Ndewo','Hello'],['Daalu','Thank you'],['Nno','Welcome']],Pidgin:[['How far?','Hello'],['Thank you well-well','Thank you very much'],['You welcome','Welcome']]};\nfunction phrasesFor(lang){return PHRASES[lang]||[];}\nfunction stars(sessions){return Math.min(5,Math.floor(sessions/2));}\nfunction safetyChecklist(){return['Parent/guardian present for every session','Family-known elder only','No private messaging with minors','Record only with elder consent'];}\n",
+ "tests": "assert.strictEqual(C.phrasesFor('Hausa')[0][0],'Sannu');assert.strictEqual(C.stars(7),3);assert.ok(C.safetyChecklist().length>=4);"
+}
