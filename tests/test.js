@@ -11,4 +11,8 @@ for(const lang of Object.keys(C.PHRASES))for(const pair of C.phrasesFor(lang)){a
 assert.strictEqual(C.stars(0),0);assert.strictEqual(C.stars(-4),0);
 assert.strictEqual(C.stars(100),5);assert.strictEqual(C.stars('many'),0);
 assert.ok(C.safetyChecklist().some(x=>/Parent\/guardian present/.test(x)));
-console.log('ALL TESTS PASS (3 + 14 edge assertions, incl. every phrase pair)');
+// Edge cases (25 Dec 2026): exported phrase book is immutable.
+assert.ok(Object.isFrozen(C.PHRASES)&&Object.isFrozen(C.PHRASES.Hausa)&&Object.isFrozen(C.PHRASES.Hausa[0]));
+try{C.PHRASES.Hausa[0][0]='CHANGED';}catch(e){}
+assert.strictEqual(C.phrasesFor('Hausa')[0][0],'Sannu');
+console.log('ALL TESTS PASS (3 + 16 edge assertions, incl. every phrase pair)');
