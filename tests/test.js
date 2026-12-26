@@ -15,4 +15,9 @@ assert.ok(C.safetyChecklist().some(x=>/Parent\/guardian present/.test(x)));
 assert.ok(Object.isFrozen(C.PHRASES)&&Object.isFrozen(C.PHRASES.Hausa)&&Object.isFrozen(C.PHRASES.Hausa[0]));
 try{C.PHRASES.Hausa[0][0]='CHANGED';}catch(e){}
 assert.strictEqual(C.phrasesFor('Hausa')[0][0],'Sannu');
-console.log('ALL TESTS PASS (3 + 16 edge assertions, incl. every phrase pair)');
+// Edge cases (26 Dec 2026): natural language names people actually type.
+assert.strictEqual(C.phrasesFor('Nigerian Pidgin')[0][0],'How far?');
+assert.strictEqual(C.phrasesFor('Hausa language')[0][0],'Sannu');
+assert.strictEqual(C.phrasesFor('  yoruba   language ')[0][0],'Bawo ni');
+assert.deepStrictEqual(C.phrasesFor('Pidgin language extra'),[]);
+console.log('ALL TESTS PASS (3 + 20 edge assertions, incl. every phrase pair)');
